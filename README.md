@@ -1,75 +1,108 @@
-# Image Vision Suite — Image Captioning + Segmentation (FastAPI + Vanilla Frontend)
+# 🖼️ Image Vision Suite — Captioning + Segmentation (Streamlit)
 
-A production-friendly demo that performs **image captioning**, **instance segmentation** (Mask R-CNN), and **semantic segmentation** (DeepLabV3) with a clean web UI.
+An end-to-end demo that performs **image captioning**, **instance segmentation** (Mask R-CNN), and **semantic segmentation** (DeepLabV3) inside a single **Streamlit** app.
 
-## Features
-- FastAPI backend with lazy, singleton model loading (GPU auto-use if available).
-- Endpoints: `/api/caption`, `/api/segment/instance`, `/api/segment/semantic`, `/api/process`.
-- Vanilla HTML/CSS/JS frontend (no build step).
-- Optimizations: `torch.inference_mode()`, `.eval()`, batch=1, automatic GPU, minimal copies.
-- CORS enabled for simple local static hosting.
-- All-in-one `/api/process` returns caption + both overlays (base64).
+## ✨ Features
 
-## Quickstart
+* Upload an image and choose between:
 
-> Python 3.10+ recommended. A CUDA GPU is optional but speeds things up.
-
-### 1) Create venv and install backend deps
-```bash
-cd backend
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# Linux/Mac:
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-> On first run the models will download from TorchVision/Hugging Face (~hundreds of MB).
-
-### 2) Start the backend
-```bash
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
-
-### 3) Open the frontend
-Run the Streamlit frontend:
-```bash
-cd frontend
-streamlit run streamlit_app.py
-```  
-Then upload an image and try **Caption**, **Instance Seg**, **Semantic Seg**, or **All-in-One**.
-
-- Health check: `http://localhost:8000/health`
-- Interactive API docs (Swagger): `http://localhost:8000/docs`
-
-## Notes
-- Captioning model: `nlpconnect/vit-gpt2-image-captioning`. You can switch to BLIP:
-  ```python
-  pipeline("image-to-text", model="Salesforce/blip-image-captioning-base")
-  ```
-- Instance segmentation: `maskrcnn_resnet50_fpn` (TorchVision).  
-- Semantic segmentation: `deeplabv3_resnet50` (TorchVision).
-
-## Project Structure
-```
-image-vision-suite/
-  backend/
-    app.py
-    inference.py
-    models.py
-    requirements.txt
-  frontend/
-    index.html
-    app.js
-    styles.css
-  examples/
-  tests/
-  README.md
-```
-
-## Testing (basic smoke)
-With backend running, you can open `http://localhost:8000/docs` and try endpoints using any test image.
+  * **Captioning** (ViT-GPT2 from Hugging Face).
+  * **Instance Segmentation** (Mask R-CNN from TorchVision).
+  * **Semantic Segmentation** (DeepLabV3 from TorchVision).
+  * **All-in-One** (runs everything).
+* GPU acceleration if available (`torch.cuda.is_available()`).
+* Clean, interactive UI built with **Streamlit**.
+* Lazy model loading with `st.cache_resource` for efficiency.
 
 ---
 
-**License:** MIT
+## 🚀 Quickstart
+
+> Requires Python 3.9+ and a CUDA GPU is optional.
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/<your-username>/image-vision-suite.git
+cd image-vision-suite
+```
+
+### 2. Create and activate a virtual environment
+
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Linux/Mac
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the app
+
+```bash
+streamlit run app.py
+```
+
+Open the link in your browser (`http://localhost:8501` by default).
+
+---
+
+## 📦 Requirements
+
+Main dependencies:
+
+* `streamlit`
+* `torch`
+* `torchvision`
+* `transformers`
+* `Pillow`
+* `numpy`
+
+All listed in `requirements.txt`.
+
+---
+
+## 📂 Project Structure
+
+```
+image-vision-suite/
+  app.py              # Main Streamlit app
+  requirements.txt    # Dependencies
+  README.md           # (this file)
+  backend/            # Optional helpers (inference/models)
+  examples/           # Sample test images
+  tests/              # Placeholder tests
+```
+
+---
+
+## 🖼️ Usage
+
+1. Upload a `.jpg`/`.jpeg`/`.png` image.
+2. Select:
+
+   * **Caption** → Generates a text caption.
+   * **Instance Seg** → Shows bounding boxes + masks.
+   * **Semantic Seg** → Shows pixel-level segmentation.
+   * **All-in-One** → Runs all three tasks.
+3. Enjoy visual + textual outputs directly in the app.
+
+---
+
+## 📌 Notes
+
+* Captioning model: [`nlpconnect/vit-gpt2-image-captioning`](https://huggingface.co/nlpconnect/vit-gpt2-image-captioning).
+* Instance segmentation: `torchvision.models.detection.maskrcnn_resnet50_fpn`.
+* Semantic segmentation: `torchvision.models.segmentation.deeplabv3_resnet50`.
+
+---
+
+## 📜 License
+
+MIT

@@ -1,0 +1,13 @@
+@'
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.DS_Store
+.cache/
+models/
+*.pt
+*.pth
+.env
+'@ | Out-File -Encoding utf8 .gitignore
